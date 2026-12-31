@@ -1,33 +1,30 @@
 # AAII Partner Intelligence – static site
 
-Two pages, plain HTML/CSS/JavaScript. No build step, no dependencies.
+Two connected pages, plain HTML/CSS/JavaScript. No build step, no dependencies.
 
 | Path | Page |
 |---|---|
-| `/` | AAII Partner Intelligence: Today, Find partners, Organizations (all 300 with mission and vision), Pipeline, How it works |
-| `/desk` | AAII Partnerships Desk: quick demo of the score and playbook for the five sample organizations |
+| `/` | AAII Partner Intelligence: ranking by intent, partner briefings, organizations, pipeline and how the model works |
+| `/explorer` | AAII Partner Explorer: regional atlas of 300 organizations, map, industries and data quality |
+
+Each page links to the other in its top bar.
 
 ## Files
 ```
 aaii-partner-intelligence/
-├── index.html      # main app (reads data.json)
-├── data.json       # 300 organizations + scores and playbooks of the 5-organization sample
-├── desk/
-│   └── index.html  # Partnerships Desk (data embedded in the page)
-├── vercel.json     # clean URLs, cache for data.json
+├── index.html          # Partner Intelligence (reads data.json)
+├── data.json           # 300 organizations, 2,392 scores, 40 playbooks
+├── explorer/
+│   └── index.html      # Partner Explorer (data embedded in the page)
+├── vercel.json         # clean URLs, cache for data.json
 └── README.md
 ```
 
 ## Update the data
-Replace `data.json` with a new export (same structure) and redeploy. The Desk has its data inside `desk/index.html` (the `const D=` line).
+Replace `data.json` with a new export (same structure) and push; Vercel redeploys automatically.
 
 ## Run locally
 ```
-cd aaii-partner-intelligence
 python3 -m http.server 8000
-# open http://localhost:8000  (opening index.html directly will not load data.json)
+# open http://localhost:8000 and http://localhost:8000/explorer
 ```
-
-## Notes
-- The Pipeline is saved in each viewer's browser (localStorage); it is not shared between people.
-- Fonts load from Google Fonts; everything else is in the files.

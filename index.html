@@ -1,178 +1,286 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AAII Partner Intelligence</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a working product for AAII leadership – calm, exact, decision-first
-   IDEA: an AI chief partnerships officer's desk: signals in, partners ranked with reasons, strategies out, pipeline tracked
-   PICTURE: the live ranked board for the chosen goal with the partner sheet beside it; the app shell itself is the picture
-   COLOUR and TYPE: cobalt title strip and nav, white sheets, black ink, pale cobalt zones; Space Grotesk + Inter
-   LAYOUT: top strip with tabs → view; board | sheet on wide screens, stacked under 900px */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0c10,#e8ebf5);--mut:light-dark(#545a6b,#9aa3bd);
---zone:light-dark(#eef2ff,#121833);--line:light-dark(#d6dcf0,#252d4d);--co:#1240e0;--coi:light-dark(#1240e0,#8aa6ff);
---ok:light-dark(#0f7a43,#4fd68f);--okb:light-dark(#e3f6ea,#0f2a1c);--mid:light-dark(#8a5a00,#ffc65c);--midb:light-dark(#fff3d6,#2c220c);
---far:light-dark(#b3261e,#ff8a80);--farb:light-dark(#fde8e6,#2e1311);--card:light-dark(#ffffff,#0f1428)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* AAII Partner Intelligence – intent first, one thing on screen at a time: tabs instead of long scrolls */
+:root{color-scheme:light;
+--bg:#ffffff;--ink:#0b0c10;--mut:#545a6b;--zone:#eef2ff;--line:#d6dcf0;--co:#1240e0;--coi:#1240e0;--card:#ffffff;
+--ok:#0f7a43;--okb:#e3f6ea;--mid:#7a5200;--midb:#fff3d6;--far:#b3261e;--farb:#fde8e6;--opp:#8a3c00;--oppb:#ffe9d6;--int:#5b3fa8;--intb:#efe9ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0d18;--ink:#e8ebf5;--mut:#9aa3bd;--zone:#121833;--line:#252d4d;--coi:#8aa6ff;--card:#0f1428;
+--ok:#4fd68f;--okb:#0f2a1c;--mid:#ffc65c;--midb:#2c220c;--far:#ff8a80;--farb:#2e1311;--opp:#ffb070;--oppb:#33200f;--int:#c7b5ff;--intb:#221a3d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0d18;--ink:#e8ebf5;--mut:#9aa3bd;--zone:#121833;--line:#252d4d;--coi:#8aa6ff;--card:#0f1428;
+--ok:#4fd68f;--okb:#0f2a1c;--mid:#ffc65c;--midb:#2c220c;--far:#ff8a80;--farb:#2e1311;--opp:#ffb070;--oppb:#33200f;--int:#c7b5ff;--intb:#221a3d;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;margin:0;line-height:1.12;text-wrap:balance}
-.strip{background:#1240e0;color:#fff;padding:14px max(4vw,16px) 0}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;margin:0;line-height:1.15;text-wrap:balance}
+a{color:var(--coi)}
+.strip{background:#1240e0;color:#fff;padding:14px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.si{max-width:1240px;margin:0 auto}
 .top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
-.strip h1{font-size:clamp(22px,3vw,30px)}.strip .tag2{opacity:.85;font-size:14px}
-nav{display:flex;gap:2px;margin-top:10px;overflow-x:auto}
-nav a{color:#fff;text-decoration:none;font:600 15px Inter,sans-serif;padding:10px 14px;min-height:44px;display:flex;align-items:center;border-radius:8px 8px 0 0;opacity:.85;white-space:nowrap}
-nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
-.wrap{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 40px}
-.ask{font:600 20px "Space Grotesk",Inter,sans-serif;margin:0 0 10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.chips button{font:500 15px Inter,sans-serif;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coi);outline-offset:2px}
+.strip h1{font-size:clamp(22px,3vw,30px)}.strip .t2{opacity:.85;font-size:14px}
+nav.main{display:flex;gap:2px;margin-top:10px;overflow-x:auto}
+nav.main a{color:#fff;text-decoration:none;font:600 15px Inter,sans-serif;padding:10px 14px;min-height:44px;display:flex;align-items:center;border-radius:8px 8px 0 0;opacity:.85;white-space:nowrap}
+nav.main a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+.wrap{max-width:1240px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ask{font:600 clamp(22px,2.6vw,30px) "Space Grotesk",Inter,sans-serif;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 14px}
+.note{font-size:13.5px;color:var(--mut)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--coi);outline-offset:2px}
+/* intents */
+.intents{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+@media(max-width:900px){.intents{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.intents button{text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:84px}
+.intents button b{display:block;font:600 16px "Space Grotesk",Inter,sans-serif;margin-bottom:2px}
+.intents button span{font-size:13.5px;color:var(--mut)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
+.chips button{flex:none;font:600 14px Inter,sans-serif;padding:8px 14px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.chips button[aria-pressed=true],.intents button[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.chips button[aria-pressed=true] span,.intents button[aria-pressed=true] span{color:#dfe6ff}
+/* layout */
 .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media(max-width:900px){.grid,.g3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
 .card{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
 .ch{padding:12px 14px;background:var(--zone);border-bottom:1px solid var(--line);font-size:14px;color:var(--mut)}.ch b{color:var(--ink);font:600 16px "Space Grotesk",Inter,sans-serif}
 .pad{padding:14px 16px}
-.row{display:grid;grid-template-columns:28px minmax(0,1fr) 60px;gap:10px;align-items:center;width:100%;text-align:left;padding:12px 14px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;cursor:pointer;min-height:64px}
+/* tabs */
+.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);padding:0 8px;background:var(--card)}
+.tabs button{flex:none;font:600 14px Inter,sans-serif;color:var(--mut);background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;min-height:44px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--co)}
+.tabs button .ct{font-weight:500;color:var(--mut);margin-left:4px}
+.panel{padding:16px}
+/* list */
+.row{display:grid;grid-template-columns:34px minmax(0,1fr) 58px;gap:10px;align-items:center;width:100%;text-align:left;padding:11px 14px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;cursor:pointer;min-height:60px}
 .row:last-child{border-bottom:0}.row[aria-current=true]{background:var(--zone);box-shadow:inset 4px 0 0 var(--co)}
-.rk{font:700 18px "Space Grotesk",Inter,sans-serif;color:var(--mut)}.nm{font-weight:600;line-height:1.25}
+.rk{font:700 17px "Space Grotesk",Inter,sans-serif;color:var(--mut)}.nm{font-weight:600;line-height:1.25}
 .bar{height:6px;background:var(--zone);border-radius:3px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--co);border-radius:3px}
-.sc{font:700 22px "Space Grotesk",Inter,sans-serif;text-align:right;white-space:nowrap}
+.sc{font:700 21px "Space Grotesk",Inter,sans-serif;text-align:right;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
-.t-ok{background:var(--okb);color:var(--ok)}.t-mid{background:var(--midb);color:var(--mid)}.t-far{background:var(--farb);color:var(--far)}.t-n{background:var(--zone);color:var(--mut)}
-.why{font-size:13.5px;color:var(--mut);margin-top:4px;line-height:1.4}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.kpi{background:var(--zone);border-radius:8px;padding:8px 10px}.kpi span{display:block;font-size:13px;color:var(--mut)}.kpi b{font:700 24px "Space Grotesk",Inter,sans-serif}
-.tabs{display:flex;gap:4px;padding:6px 10px 0;border-bottom:1px solid var(--line);overflow-x:auto}
-.tabs button{font:600 14.5px Inter,sans-serif;min-height:44px;padding:8px 12px;border:0;background:none;color:var(--mut);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
-.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--co)}
-.idea{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
-.idea h3{font-size:17px;margin-bottom:6px}.idea p{margin:4px 0;font-size:15px}.lab{font-weight:600}
-.btn{font:600 14.5px Inter,sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--co);background:var(--co);color:#fff;cursor:pointer}
-.btn.g{background:none;color:var(--coi)}
-.note{font-size:13.5px;color:var(--mut)}
-dl{margin:0;display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px 14px;font-size:15px}dt{font-weight:600}dd{margin:0}
-@media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:8px}}
-.nrow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 30px;gap:10px;align-items:center;font-size:14.5px;padding:6px 0}
-.nrow.on{font-weight:700}.nrow .bar{margin:0;height:10px}.nrow .v{text-align:right;font-weight:700}
-.ev{font-size:13.5px;color:var(--mut);margin:0 0 8px}
-pre{white-space:pre-wrap;background:var(--zone);border-radius:8px;padding:12px;font:13.5px/1.5 Inter,sans-serif;margin:8px 0}
-.sig{display:flex;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);align-items:flex-start}.sig:last-child{border-bottom:0}
-.dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--co);margin-top:7px}
-.big{font:700 clamp(30px,4vw,44px) "Space Grotesk",Inter,sans-serif;line-height:1}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-input,select{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
-input{flex:1 1 260px}
-.drow{padding:12px 14px;border-bottom:1px solid var(--line);display:grid;gap:4px}.drow:last-child{border-bottom:0}
-.drow .h{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
-.drow a.nm{color:var(--ink);text-decoration:none}.drow a.nm:hover{text-decoration:underline}
-.mv{font-size:14px}.mv b{font-weight:600}
+.t-ok{background:var(--okb);color:var(--ok)}.t-mid{background:var(--midb);color:var(--mid)}.t-far{background:var(--farb);color:var(--far)}.t-n{background:var(--zone);color:var(--mut)}.t-opp{background:var(--oppb);color:var(--opp)}.t-int{background:var(--intb);color:var(--int)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);align-items:center}
+.tools input[type=search]{flex:1 1 180px}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+input,select{font:15px Inter,sans-serif;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+label.ck{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
+label.ck input{min-height:0;width:18px;height:18px}
+.btn{font:600 14.5px Inter,sans-serif;min-height:42px;padding:8px 14px;border-radius:8px;border:1px solid var(--co);background:var(--co);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.g{background:none;color:var(--coi)}.btn[disabled]{opacity:.5;cursor:default}
+.btn.s{min-height:36px;padding:4px 10px;font-size:13.5px}
+/* sheet */
+.head{padding:16px;border-bottom:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--zone);border-radius:8px;padding:8px 10px}.kpi span{display:block;font-size:12.5px;color:var(--mut);line-height:1.3}.kpi b{font:700 22px "Space Grotesk",Inter,sans-serif}
+.kpi.main{background:var(--co);color:#fff}.kpi.main span{color:#dfe6ff}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:10px 14px;font-size:15px}dt{font-weight:600}dd{margin:0}
+@media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}}
+.ev{font-size:14.5px;margin:6px 0 0 18px;padding:0}.ev li{margin:5px 0}
+.nrow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 44px 64px;gap:10px;align-items:center;font-size:14.5px;padding:8px 0;border-bottom:1px solid var(--line)}
+.nrow:last-child{border-bottom:0}.nrow .bar{margin:0;height:10px}.nrow .v{text-align:right;font-weight:700}
+.nrow button{font:inherit;text-align:left;background:none;border:0;color:var(--coi);cursor:pointer;padding:0;font-weight:600}
+@media(max-width:600px){.nrow{grid-template-columns:minmax(0,1fr) 40px 56px}.nrow .bar{display:none}}
+.opp{background:var(--oppb);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14.5px}
+.callout{background:var(--zone);border-left:4px solid var(--co);padding:10px 14px;border-radius:0 8px 8px 0;margin:0 0 12px}
+.sig{display:flex;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}.sig:last-child{border-bottom:0}.dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--co);margin-top:7px}
+.banner{background:var(--midb);color:var(--mid);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+/* briefing */
+.bwrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.bwrap{grid-template-columns:minmax(0,1fr)}}
+.secnav{display:flex;flex-direction:column;gap:2px;position:sticky;top:12px}
+.secnav button{font:600 14.5px Inter,sans-serif;text-align:left;background:none;border:0;border-left:3px solid var(--line);color:var(--mut);padding:9px 12px;min-height:40px;cursor:pointer}
+.secnav button[aria-selected=true]{color:var(--ink);border-left-color:var(--co);background:var(--zone)}
+@media(max-width:900px){.secnav{flex-direction:row;overflow-x:auto;position:static;border-bottom:1px solid var(--line)}.secnav button{flex:none;border-left:0;border-bottom:3px solid transparent}.secnav button[aria-selected=true]{border-bottom-color:var(--co);background:none}}
+.memo{max-width:760px}
+.memo h2{font-size:21px;margin:0 0 10px}.memo h3{font-size:17px;margin:18px 0 6px}
+.memo p,.memo li{font-size:16px}.memo ul,.memo ol{padding-left:22px}
+.secfoot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
+.msgs{max-height:44vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:12px}
+.msg{padding:8px 10px;border-radius:10px;font-size:14.5px;white-space:pre-wrap}.msg.u{background:var(--co);color:#fff;align-self:flex-end;max-width:90%}.msg.a{background:var(--zone)}
+textarea{width:100%;font:16px Inter,sans-serif;min-height:84px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);resize:vertical}
+/* directory */
+table.t{border-collapse:collapse;width:100%;font-size:14.5px}
+table.t th,table.t td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t th{font-size:13px;color:var(--mut);font-weight:600;background:var(--zone)}
+.tw{overflow-x:auto}
 .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 @media(max-width:900px){.board{grid-template-columns:minmax(0,1fr)}}
 .col{background:var(--zone);border-radius:12px;padding:10px;min-height:120px}.col h3{font-size:15px;margin:2px 4px 8px}
 .pc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;font-size:14px}
 .pc .x{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.pc button{font:600 13px Inter,sans-serif;min-height:36px;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
-.more{text-align:center;padding:12px}
-footer{margin-top:24px;font-size:13px;color:var(--mut)}footer a{color:var(--coi)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.g3{grid-template-columns:minmax(0,1fr)}}
+.formula{font:600 18px "Space Grotesk",Inter,sans-serif;background:var(--zone);border-radius:10px;padding:12px 14px;margin:8px 0}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .45s ease}}
 </style></head><body>
-<header class="strip"><div class="top"><h1>AAII Partner Intelligence</h1><span class="tag2">Who to talk to, why, and how</span></div>
-<nav id="nav" aria-label="Main"><a href="#home">Today</a><a href="#find">Find partners</a><a href="#directory">Organizations</a><a href="#pipeline">Pipeline</a><a href="#how">How it works</a></nav></header>
+<header class="strip"><div class="si"><div class="top"><h1>AAII Partner Intelligence</h1><span class="t2">Who to partner with, why, and how · 299 organizations scored</span></div>
+<nav class="main" id="nav" aria-label="Main"><a href="#start">Find a partner</a><a href="#directory">Organizations</a><a href="#pipeline">Pipeline</a><a href="#how">How it works</a><a href="/explorer" target="_blank" rel="noopener" style="margin-left:auto;opacity:1;text-decoration:underline;text-underline-offset:3px">Partner Explorer ↗</a></nav></div></header>
 <main class="wrap" id="view"><p class="note">Loading…</p></main>
 <script>
 {
-let D=null;
+let D=null,AI=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const GOALS=[['all','Best overall match',-1],['N1','Funding',0],['N2','Sponsored research',1],['N3','Workforce & training',2],['N4','Events & policy forums',3],['N5','Federal / state grant',4],['N6','Research legitimacy',5],['N7','Community programs',6]];
-const NEED=['N1 Funding','N2 Problems & data','N3 Talent & workforce','N4 Reach & legitimacy','N5 Grant partnership','N6 Research partnerships','N7 Community asset & access'];
-const SIGNALS=[['ORG-019','Paso del Norte Health Foundation launched a Healthy Aging initiative for older adults and caregivers.','AI Connect already reaches this audience: strongest opening in the sample.'],
-['ORG-151','Amazon and Wiwynn expanded the Socorro server plant: about 1,000 more jobs by end of 2027; Wiwynn works with UTEP on its talent pipeline.','Talent pipeline opening for AAII students.'],
-['ORG-271','City of El Paso FY2027–28 plan prioritizes workforce pathways and access to services.','Fits an adult AI-skills track and AI Connect expansion.'],
-['ORG-217','El Paso Computes (City-funded, with UTEP and El Paso ISD) is training teachers in AI and computing.','AAII can add sessions to the next phase.']];
-let goal='N1',sel=null,tab='play',pick=null,q='',ft='',fmv='',lim=40,pipe=[];
-try{pipe=JSON.parse(localStorage.getItem('aaii-pipe')||'[]')}catch(e){pipe=[]}
-const save=()=>{try{localStorage.setItem('aaii-pipe',JSON.stringify(pipe))}catch(e){}};
-const sit=v=>v>=8?['Strong position','t-ok']:v>=6.5?['Workable','t-mid']:['Long shot','t-far'];
-const gi=()=>GOALS.find(x=>x[0]===goal)[2];
-const score=(o,g)=>g<0?o.match:o.need[g];
-const scBy=id=>D.sc.find(o=>o.id===id);
-const dirBy=id=>D.dir.find(o=>o.id===id);
-const ranked=()=>{const g=gi();return D.sc.map(o=>({o,v:score(o,g)})).sort((a,b)=>b.v-a.v)};
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
+const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[(\d+)\]/g,'<sup>[$1]</sup>').replace(/(https:\/\/[^\s<)\]]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+function md(src){const L=String(src||'').split('\n');let h='',list=null;const close=()=>{if(list){h+=`</${list}>`;list=null}};
+ for(const raw of L){const l=raw.trimEnd();let m;
+  if(/^#{1,4} /.test(l)){close();h+=`<h3>${inl(l.replace(/^#+ /,''))}</h3>`}
+  else if(m=l.match(/^\s*[-*] (.*)/)){if(list!=='ul'){close();h+='<ul>';list='ul'}h+=`<li>${inl(m[1])}</li>`}
+  else if(m=l.match(/^\s*\d+[.)] (.*)/)){if(list!=='ol'){close();h+='<ol>';list='ol'}h+=`<li>${inl(m[1])}</li>`}
+  else if(!l.trim()){close()}else{close();h+=`<p>${inl(l)}</p>`}}
+ close();return h}
+function sections(src){const out=[];let cur=null;for(const l of String(src||'').split('\n')){const m=l.match(/^## (.*)/);if(m){cur={t:m[1].trim(),b:[]};out.push(cur)}else if(cur)cur.b.push(l);else if(l.trim()){cur={t:'Overview',b:[l]};out.push(cur)}}return out.map(s=>({t:s.t,b:s.b.join('\n')}))}
+const fmtD=d=>{const m=String(d||'').match(/^(\d{4})-(\d{2})(?:-(\d{2}))?/);if(!m)return d||'';const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1];return m[3]?`${M} ${+m[3]}, ${m[1]}`:`${M} ${m[1]}`};
+const first=t=>{const m=String(t||'').match(/^.*?[.!?](\s|$)/);return m?m[0]:t||''};
+const tagSit=s=>s==='Strong'?'t-ok':s==='Workable'?'t-mid':'t-far';
+const sitTag=g=>`<span class="tag ${tagSit(g.situation)}">${g.situation}</span>`;
+const num=n=>n.toLowerCase().replace(/^org-/,'');
+// state
+let intent=null,sel=null,listTab='top',lq='',lsit='',lopp=false,lpage=0,sheetTab='summary',dq='',dt='',dseg='all',dpage=0,howTab='idea',secIdx=0,showAll=false,orgTab='overview',lastB='',lastO='',pipe=[],chats={},versions={};
+try{pipe=JSON.parse(localStorage.getItem('aaii-pipe4')||'[]')}catch(e){pipe=[]}
+const save=()=>{try{localStorage.setItem('aaii-pipe4',JSON.stringify(pipe))}catch(e){}};
+const I=c=>D.intents.find(x=>x.code===(c||intent));
+const ext=()=>Object.values(D.orgs).filter(o=>!o.internal&&o.goal[intent].rank).sort((a,b)=>a.goal[intent].rank-b.goal[intent].rank);
+const ints=()=>Object.values(D.orgs).filter(o=>o.internal).sort((a,b)=>b.goal[intent].score-a.goal[intent].score);
 const V=document.getElementById('view');
-function route(){const h=(location.hash||'#home').slice(1);
- document.querySelectorAll('#nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(h.startsWith('org-')?'directory':h)?'page':'false'));
- if(h==='find')find();else if(h==='directory')directory();else if(h==='pipeline')pipeline();else if(h==='how')how();else if(h.startsWith('org-'))orgPage('ORG-'+h.slice(4));else home();
+function tabs(id,items,cur){return `<div class="tabs" role="tablist" id="${id}">${items.map(([k,l,c])=>`<button role="tab" data-k="${k}" aria-selected="${k===cur}">${esc(l)}${c!=null?`<span class="ct">${c}</span>`:''}</button>`).join('')}</div>`}
+function onTabs(id,fn){const el=document.getElementById(id);if(!el)return;el.onclick=e=>{const b=e.target.closest('[role=tab]');if(b)fn(b.dataset.k)};
+ el.onkeydown=e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;const bs=[...el.querySelectorAll('[role=tab]')];const i=bs.findIndex(b=>b.getAttribute('aria-selected')==='true');const n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];fn(n.dataset.k);setTimeout(()=>{const x=document.querySelector(`#${id} [data-k="${n.dataset.k}"]`);x&&x.focus()},0)}}
+function route(){const h=(location.hash||'#start').slice(1);
+ const top=h.startsWith('brief-')?'start':h.startsWith('org-')?'directory':h;
+ document.querySelectorAll('#nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+top?'page':'false'));
+ if(h==='directory')directory();else if(h==='pipeline')pipeline();else if(h==='how')how();else if(h.startsWith('brief-'))brief(h.slice(6));else if(h.startsWith('org-'))dirOrg(h.slice(4));else start();
  window.scrollTo(0,0)}
-function home(){const scored=D.sc.length,withmv=D.dir.filter(o=>o.m||o.v).length;
- V.innerHTML=`<div class="g3" style="margin-bottom:18px">
- <div class="card pad"><span class="note">Organizations in the base</span><div class="big">${D.dir.length}</div><span class="note">${withmv} with mission or vision on file</span></div>
- <div class="card pad"><span class="note">Scored with the approved model</span><div class="big">${scored}</div><span class="note">sample; the rest are profiled and ready to score</span></div>
- <div class="card pad"><span class="note">In your pipeline</span><div class="big">${pipe.length}</div><span class="note">ideas you chose from playbooks</span></div></div>
- <div class="ask">What does AAII want to do now?</div><div class="chips">${GOALS.map(([k,l])=>`<button data-goal="${k}">${esc(l)}</button>`).join('')}</div>
- <div class="card"><div class="ch"><b>New signals</b> · what changed for organizations in the base</div>${SIGNALS.map(([id,t,w])=>`<div class="sig"><span class="dot"></span><div><a href="#org-${id.slice(4)}" class="nm" style="color:var(--ink);font-weight:600">${esc(dirBy(id).n)}</a><div>${esc(t)}</div><div class="why">${esc(w)}</div></div></div>`).join('')}</div>
- <footer>Signals come from dated, sourced developments. In the full platform an agent watches news and press releases and adds them here.</footer>`;
- V.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{goal=b.dataset.goal;sel=null;location.hash='find'})}
-function find(){const g=gi(),r=ranked();if(!sel)sel=r[0].o.id;
- V.innerHTML=`<div class="ask">What does AAII want to do now?</div><div class="chips" id="gc">${GOALS.map(([k,l])=>`<button aria-pressed="${k===goal}" data-g="${k}">${esc(l)}</button>`).join('')}</div>
- <div class="grid"><section class="card"><div class="ch"><b>${esc(GOALS.find(x=>x[0]===goal)[1])}</b> · ${g<0?'Match = √(Give × Get)':'Goal score = √(N × Get)'}</div>
- ${r.map((x,k)=>{const [t,c]=sit(x.v);const why=g<0?`Give ${x.o.give} · Get ${x.o.get}`:x.o.ev[g];return `<button class="row" data-i="${x.o.id}" aria-current="${x.o.id===sel}"><span class="rk">${k+1}</span><span><span class="nm">${esc(x.o.name)}</span><div class="bar"><i style="width:${x.v*10}%"></i></div><span class="tag ${c}" style="margin-top:6px">${t}</span><div class="why">${esc(why)}</div></span><span class="sc">${x.v.toFixed(2)}</span></button>`}).join('')}
- <div class="pad note">Showing the ${r.length} organizations scored so far. Unscored organizations are in <a href="#directory" style="color:var(--coi)">Organizations</a>.</div></section>
- <section class="card" id="sheet"></section></div>`;
- V.querySelector('#gc').onclick=e=>{const b=e.target.closest('button');if(!b)return;goal=b.dataset.g;sel=null;pick=null;find()};
- V.querySelectorAll('.row').forEach(b=>b.onclick=()=>{sel=b.dataset.i;pick=null;find();if(innerWidth<900)document.getElementById('sheet').scrollIntoView({behavior:'smooth'})});
- sheet(document.getElementById('sheet'),sel)}
-function sheet(el,id){const o=scBy(id),d=dirBy(id),g=gi();
- if(!o){el.innerHTML=unscored(d);bindUnscored(el,d);return}
- const v=score(o,g),[t,c]=sit(v),P=o.prof;
- let h=`<div class="pad" style="border-bottom:1px solid var(--line)"><h2 style="font-size:clamp(22px,2.6vw,30px)">${esc(o.name)}</h2><div class="note">${esc(P['Airtable ID / type'])} · decisions: ${esc(P['Q3 Where decisions are made'])}</div>
- <div class="kpis"><div class="kpi"><span>Give (they → AAII)</span><b>${o.give}</b></div><div class="kpi"><span>Get (AAII → they want)</span><b>${o.get}</b></div><div class="kpi"><span>${g<0?'Match':'For this goal'}</span><b>${v.toFixed(2)}</b></div></div>
- <div style="margin-top:8px"><span class="tag ${c}">${t} for “${esc(GOALS.find(x=>x[0]===goal)[1])}”</span></div></div>
- <div class="tabs" role="tablist">${[['play','Playbook: how'],['why','Score: why'],['who','Who they are']].map(([k,l])=>`<button role="tab" data-t="${k}" aria-selected="${tab===k}">${l}</button>`).join('')}</div><div class="pad">`;
- if(tab==='play'){const ps=D.pb.filter(p=>p.org===o.name).map(p=>({...p,gi:NEED.indexOf(p.need)}));const m=g<0?null:ps.find(p=>p.gi===g);
-  if(g>=0&&!m)h+=`<p class="note">No strategy drafted yet for this goal. Gen AI would draft three ideas from the profile and score; below are the strategies for this organization's other goals.</p>${aiBox(o.name,GOALS.find(x=>x[0]===goal)[1],sit(v)[0])}`;
-  (m?[m,...ps.filter(p=>p!==m)]:ps).forEach((p,pi)=>{const s2=sit(o.need[p.gi]);h+=`<h3 style="font-size:16px;margin:${pi?18:4}px 0 8px">If AAII wants: ${esc(p.need)} <span class="tag ${s2[1]}">${s2[0]}</span></h3>`;
-   p.ideas.forEach((dd,k)=>{const pid=o.id+'|'+p.gi+'|'+k;const inP=pipe.some(x=>x.pid===pid);h+=`<div class="idea"><h3>${k+1}. ${esc(dd.do)}</h3><p><span class="lab">Because</span> ${esc(dd.because)}</p><p><span class="lab">First step</span> ${esc(dd.first)}</p>${dd.watch?`<p><span class="lab">Watch out</span> ${esc(dd.watch)}</p>`:''}
-   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn ${inP?'g':''}" data-add="${esc(pid)}" ${inP?'disabled':''}>${inP?'In pipeline':'Add to pipeline'}</button><button class="btn g" data-ref="${esc(pid)}">${pick===pid?'Hide refine prompt':'Refine with AI'}</button></div>
-   ${pick===pid?`<pre>I like this idea for ${esc(o.name)}: "${esc(dd.do)}". Make it more specific: who to contact (role, not a guessed name), what to propose in the first meeting, what AAII brings, and a one-paragraph email draft.</pre><button class="btn g" data-copy>Copy prompt</button> <span class="note" data-cm></span>`:''}</div>`})});
- }else if(tab==='why'){h+=`<p class="ev">Give: what ${esc(o.name)} can offer AAII, 0–10 against the rubric; each score rests on a sourced fact.</p>`;
-  o.N.forEach((n,k)=>{h+=`<div class="nrow ${k===g?'on':''}"><span>${esc(NEED[k])}</span><div class="bar"><i style="width:${n*10}%"></i></div><span class="v">${n}</span></div><p class="ev">${esc(o.ev[k])}</p>`});
-  const top=Object.entries(o.offers).sort((a,b)=>b[1]-a[1]).slice(0,3);h+=`<h3 style="font-size:16px;margin:14px 0 6px">Get: AAII offers that match what they want now</h3>`+top.map(([k,v])=>`<div class="nrow"><span>${esc(k)}</span><div class="bar"><i style="width:${v*10}%"></i></div><span class="v">${v}</span></div>`).join('');
- }else{h+=whoBlock(d,P)}
- el.innerHTML=h+'</div>';
- el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;sheet(el,id)});
- el.querySelectorAll('[data-ref]').forEach(b=>b.onclick=()=>{pick=pick===b.dataset.ref?null:b.dataset.ref;sheet(el,id)});
- el.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const [oid,gg,k]=b.dataset.add.split('|');const p=D.pb.filter(x=>x.org===o.name).find(x=>NEED.indexOf(x.need)==+gg);pipe.push({pid:b.dataset.add,org:o.name,id:oid,need:p.need,idea:p.ideas[+k].do,first:p.ideas[+k].first,stage:0});save();sheet(el,id)});
- copyBind(el)}
-function aiBox(name,goalName,s){return `<pre>AAII wants to ${esc(goalName.toLowerCase())}. Here is the profile and score of ${esc(name)} (situation: ${esc(s)}). Draft three strategies to start a win-win partnership. Each must read "Do X because Y", where Y is a dated, sourced fact about what they want now; add the first step and one risk. If it is a long shot, include an indirect route.</pre><button class="btn g" data-copy>Copy playbook prompt</button> <span class="note" data-cm></span>`}
-function copyBind(el){el.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{const t=b.previousElementSibling.textContent,m=b.nextElementSibling;try{navigator.clipboard.writeText(t).then(()=>m.textContent='Copied',()=>m.textContent='Select the text to copy')}catch(e){m.textContent='Select the text to copy'}})}
-function whoBlock(d,P){const rows=[['Mission',d.m||'Not published on an official page'],['Vision',d.v||'Not published on an official page']];
- if(P)rows.push(['What they do',P['Q2 What they do, scale']],['Recent moves',P['Q4 Recent moves (≤36 months)']],['Want now',P['Q5 What they want now (stated)']],['Tie to UTEP/AAII',P['Q14 Existing UTEP / AAII tie']]);else rows.push(['Description',d.d]);
- return `<dl>${rows.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>${d.s?`<p class="note" style="margin-top:10px">Mission/vision source: <a href="${esc(d.s)}" style="color:var(--coi)">${esc(d.s.replace(/^https?:\/\//,'').slice(0,70))}</a></p>`:''}`}
-function unscored(d){return `<div class="pad" style="border-bottom:1px solid var(--line)"><h2 style="font-size:clamp(22px,2.6vw,30px)">${esc(d.n)}</h2><div class="note">${esc(d.id)} · ${esc(d.t)} · ${esc(d.c)}</div><div style="margin-top:8px"><span class="tag t-n">${d.int?'UTEP unit – not scored':'Profiled · not scored yet'}</span></div></div>
- <div class="pad">${whoBlock(d,null)}${d.int?'':`<h3 style="font-size:16px;margin:16px 0 6px">Score and playbook</h3><p class="note">This organization has a profile but has not been scored with the approved model yet. In the full platform, Gen AI answers the 14 questions with sources, proposes N1–N7 scores against the rubric, and drafts the playbook; an analyst checks every source.</p>${aiBox(d.n,'find the best way to partner','not scored yet')}`}</div>`}
-function bindUnscored(el){copyBind(el)}
-function orgPage(id){const d=dirBy(id);if(!d){home();return}
- V.innerHTML=`<p><a href="#directory" style="color:var(--coi)">← All organizations</a></p><section class="card" id="sheet"></section>`;
- sheet(document.getElementById('sheet'),id)}
-function directory(){const types=[...new Set(D.dir.map(o=>o.t))].sort();
- V.innerHTML=`<div class="ask">Organizations</div><div class="filters"><input id="q" type="search" placeholder="Search name, mission or city" value="${esc(q)}" aria-label="Search"><select id="ft" aria-label="Type"><option value="">All types</option>${types.map(t=>`<option ${t===ft?'selected':''}>${esc(t)}</option>`).join('')}</select><select id="fmv" aria-label="Mission"><option value="">All</option><option value="y" ${fmv==='y'?'selected':''}>With mission or vision</option><option value="s" ${fmv==='s'?'selected':''}>Scored</option></select></div><div class="card" id="dl"></div>`;
- const draw=()=>{const qq=q.toLowerCase();const L=D.dir.filter(o=>(!ft||o.t===ft)&&(!fmv||(fmv==='y'?(o.m||o.v):scBy(o.id)))&&(!qq||(o.n+' '+o.m+' '+o.v+' '+o.c+' '+o.ind).toLowerCase().includes(qq)));
-  document.getElementById('dl').innerHTML=`<div class="ch"><b>${L.length}</b> organizations</div>`+L.slice(0,lim).map(o=>{const s=scBy(o.id);return `<div class="drow"><div class="h"><a class="nm" href="#org-${o.id.slice(4)}"><b>${esc(o.n)}</b></a><span class="note">${esc(o.t)} · ${esc(o.c)}</span>${s?`<span class="tag t-ok">Scored · Match ${s.match}</span>`:''}</div><div class="mv">${o.m?`<b>Mission:</b> ${esc(o.m.length>260?o.m.slice(0,260)+'…':o.m)}`:'<span class="note">No published mission found</span>'}</div>${o.v?`<div class="mv"><b>Vision:</b> ${esc(o.v.length>200?o.v.slice(0,200)+'…':o.v)}</div>`:''}</div>`}).join('')+(L.length>lim?`<div class="more"><button class="btn g" id="mo">Show more</button></div>`:'');
-  const mo=document.getElementById('mo');if(mo)mo.onclick=()=>{lim+=40;draw()}};
- draw();document.getElementById('q').oninput=e=>{q=e.target.value;lim=40;draw()};document.getElementById('ft').onchange=e=>{ft=e.target.value;lim=40;draw()};document.getElementById('fmv').onchange=e=>{fmv=e.target.value;lim=40;draw()}}
+/* ---------- FIND A PARTNER ---------- */
+function start(){
+ if(!intent){V.innerHTML=`<div class="ask">What are you looking for a partner for?</div><p class="sub">Pick one intent. Rankings, reasons and playbooks all follow from it.</p>
+  <div class="intents" id="int">${D.intents.map(x=>`<button aria-pressed="false" data-i="${x.code}"><b>${esc(x.goal)}</b><span>${esc(x.desc)}</span></button>`).join('')}</div>
+  <section class="card"><div class="ch"><b>New signals</b> · the latest sourced change at the top partners</div>${D.signals.map(s=>`<div class="sig"><span class="dot"></span><div><b>${esc(D.orgs[s.org].name)}</b> · <span class="note">${esc(fmtD(s.date))}</span><div>${esc(s.text)}</div>${safeUrl(s.url)?`<a class="note" href="${esc(s.url)}" target="_blank" rel="noopener">Source</a>`:''}</div></div>`).join('')}</section>`;
+  V.querySelector('#int').onclick=e=>{const b=e.target.closest('button');if(!b)return;intent=b.dataset.i;sel=null;listTab='top';lpage=0;sheetTab='summary';start()};return}
+ V.innerHTML=`<div class="ask">${esc(I().goal)}</div><p class="sub">${esc(I().desc)}. Change the intent at any time:</p>
+ <div class="chips" id="chips">${D.intents.map(x=>`<button aria-pressed="${x.code===intent}" data-i="${x.code}">${esc(x.goal)}</button>`).join('')}</div>
+ <div class="grid"><section class="card" id="list"></section><section class="card" id="sheet"></section></div>`;
+ document.getElementById('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;intent=b.dataset.i;sel=null;lpage=0;start()};
+ drawList()}
+function listRows(){if(listTab==='int')return ints();let L=ext();if(listTab==='top')return L.slice(0,5);
+ const q=lq.toLowerCase();return L.filter(o=>(!q||(o.name+' '+o.type+' '+o.city).toLowerCase().includes(q))&&(!lsit||o.goal[intent].situation===lsit)&&(!lopp||o.goal[intent].opportunity))}
+function drawList(){const el=document.getElementById('list');const all=ext(),L=listRows(),P=10,pages=Math.max(1,Math.ceil(L.length/P));if(lpage>=pages)lpage=0;
+ const show=listTab==='top'?L:L.slice(lpage*P,lpage*P+P);if(!sel||!(listTab==='all'?all:L).some(o=>o.id===sel))sel=(show[0]||all[0]).id;
+ el.innerHTML=tabs('ltabs',[['top','Top 5'],['all','All external',all.length],['int','UTEP units',ints().length]],listTab)+
+ (listTab==='all'?`<div class="tools"><input type="search" id="lq" placeholder="Search organizations" value="${esc(lq)}" aria-label="Search organizations"><select id="ls" aria-label="Situation"><option value="">Any situation</option>${['Strong','Workable','Long shot'].map(s=>`<option ${s===lsit?'selected':''}>${s}</option>`).join('')}</select><label class="ck"><input type="checkbox" id="lo" ${lopp?'checked':''}>Open opportunity</label></div>`:'')+
+ (listTab==='int'?`<div class="pad note" style="border-bottom:1px solid var(--line)">UTEP units are internal partners: scored with the same model, kept out of the external ranking.</div>`:'')+
+ (listTab==='top'?`<div class="pad note" style="border-bottom:1px solid var(--line)">The five strongest external partners for this intent. Organizations with a verified open call come first, then by goal score. Each has a playbook briefing.</div>`:'')+
+ (show.length?show.map(o=>{const g=o.goal[intent];return `<button class="row" data-c="${o.id}" aria-current="${o.id===sel}"><span class="rk">${o.internal?'–':g.rank}</span><span><span class="nm">${esc(o.name)}</span><div class="bar"><i style="width:${g.score*10}%"></i></div><div class="tags">${sitTag(g)}${g.opportunity?'<span class="tag t-opp">Open opportunity</span>':''}${o.briefings[intent]?'<span class="tag t-n">Playbook</span>':''}</div></span><span class="sc">${g.score.toFixed(2)}</span></button>`}).join(''):'<p class="pad note">No organizations match these filters.</p>')+
+ (listTab==='all'&&pages>1?`<div class="pager"><button class="btn g s" id="pv" ${lpage===0?'disabled':''}>← Previous</button><span class="note">Page ${lpage+1} of ${pages} · ${L.length} organizations</span><button class="btn g s" id="nx" ${lpage>=pages-1?'disabled':''}>Next →</button></div>`:'');
+ onTabs('ltabs',k=>{listTab=k;lpage=0;sel=null;drawList()});
+ el.querySelectorAll('.row').forEach(b=>b.onclick=()=>{sel=b.dataset.c;el.querySelectorAll('.row').forEach(r=>r.setAttribute('aria-current',r.dataset.c===sel));drawSheet();if(innerWidth<900)document.getElementById('sheet').scrollIntoView({behavior:'smooth'})});
+ const q=document.getElementById('lq');if(q){q.oninput=e=>{lq=e.target.value;lpage=0;drawList();const n=document.getElementById('lq');n.focus();n.setSelectionRange(n.value.length,n.value.length)};
+  document.getElementById('ls').onchange=e=>{lsit=e.target.value;lpage=0;drawList()};document.getElementById('lo').onchange=e=>{lopp=e.target.checked;lpage=0;drawList()}}
+ const pv=document.getElementById('pv');if(pv){pv.onclick=()=>{lpage--;drawList()};document.getElementById('nx').onclick=()=>{lpage++;drawList()}}
+ drawSheet()}
+function drawSheet(){const el=document.getElementById('sheet'),o=D.orgs[sel],g=o.goal[intent],ix=I(),ne=o.needs[intent];
+ el.innerHTML=`<div class="head"><h2 style="font-size:clamp(21px,2.4vw,28px)">${esc(o.name)}</h2><div class="note">${esc(o.type)}${o.city?' · '+esc(o.city):''}${o.internal?' · UTEP unit (internal partner)':''}</div>
+ <div class="kpis"><div class="kpi main"><span>Goal score</span><b>${g.score.toFixed(2)}</b></div><div class="kpi"><span>${esc(ix.need)} (need)</span><b>${ne.score}</b></div><div class="kpi"><span>Get: offers they want</span><b>${o.get}</b></div><div class="kpi"><span>${o.internal?'Internal list':'Rank, external'}</span><b>${o.internal?'–':g.rank}</b></div></div>
+ <div class="tags">${sitTag(g)}${g.opportunity?'<span class="tag t-opp">Open opportunity</span>':''}${o.internal?'<span class="tag t-int">UTEP unit</span>':''}</div></div>`+
+ tabs('stabs',[['summary','Summary'],['who','Who they are'],['want','What they want'],['evidence','Evidence'],['all','All 8 intents'],['play','Playbook']],sheetTab)+`<div class="panel" role="tabpanel" id="sp"></div>`;
+ onTabs('stabs',k=>{sheetTab=k;drawSheet()});
+ const P=document.getElementById('sp');
+ if(sheetTab==='summary'){P.innerHTML=`<div class="callout">${esc(o.why[intent]||ne.justification)}</div>${g.opportunity?oppBox(o):''}
+   <p class="note">Goal = √(need ${ne.score} × get ${o.get}) = ${g.score.toFixed(2)} · ${g.situation}.${o.internal?'':` Rank ${g.rank} of ${ext().length} external organizations for this intent.`}</p>
+   <div class="subnav">${o.briefings[intent]?`<a class="btn" href="#brief-${num(o.id)}-${intent}">Open the playbook</a>`:''}<button class="btn g" data-go="evidence">See the evidence</button><a class="btn g" href="#org-${num(o.id)}">Full profile</a></div>`}
+ else if(sheetTab==='who'){const P2=o.profile||{};P.innerHTML=`<dl><dt>Mission</dt><dd>${esc(o.mission||'Not published on an official page')}</dd>${o.vision?`<dt>Vision</dt><dd>${esc(o.vision)}</dd>`:''}<dt>What they do</dt><dd>${esc(P2.what)}</dd><dt>Who decides</dt><dd>${esc(o.decision_makers)||'<span class="note">Not identified</span>'}</dd><dt>Tie to UTEP/AAII</dt><dd>${esc(P2.tie)||'<span class="note">None documented</span>'}</dd>${safeUrl(o.web)?`<dt>Website</dt><dd><a href="${esc(o.web)}" target="_blank" rel="noopener">${esc(o.web.replace(/^https:\/\//,''))}</a></dd>`:''}</dl>`}
+ else if(sheetTab==='want'){P.innerHTML=`<div class="callout"><b>What they want now.</b> ${esc((o.profile||{}).want)}</div>`+(o.offers?`<p class="note" style="margin:0 0 6px">How well each AAII offer fits what they want now (0–10). Get = average of the top three.</p>${D.offers.map((n,i)=>[n,o.offers[i]]).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`<div class="nrow" style="grid-template-columns:minmax(0,14em) minmax(0,1fr) 36px"><span>${esc(n)}</span><div class="bar"><i style="width:${v*10}%"></i></div><span class="v">${v}</span></div>`).join('')}`:`<p class="note">Offer fit for this approved sample is summarized in its playbooks.</p>`)}
+ else if(sheetTab==='evidence'){P.innerHTML=`<p><b>${esc(ix.need)}: ${ne.score}/10.</b> ${esc(ne.justification)}</p>${ne.evidence.length?`<ul class="ev">${ne.evidence.map(e=>`<li>${esc(e.fact)} <span class="note">(${esc(fmtD(e.date))}${safeUrl(e.url)?` · <a href="${esc(e.url)}" target="_blank" rel="noopener">source</a>`:''})</span></li>`).join('')}</ul>`:'<p class="note">No dated evidence specific to this need.</p>'}
+  ${o.recent_events&&o.recent_events.length?`<h3 style="font-size:16px;margin:16px 0 4px">Recent events</h3><ul class="ev">${o.recent_events.slice(0,5).map(e=>`<li>${esc(e.fact)} <span class="note">(${esc(fmtD(e.date))}${safeUrl(e.url)?` · <a href="${esc(e.url)}" target="_blank" rel="noopener">source</a>`:''})</span></li>`).join('')}</ul>`:''}`}
+ else if(sheetTab==='all'){P.innerHTML=`<p class="note" style="margin:0 0 6px">Need score and goal score for every intent. Select one to switch the ranking.</p>`+D.intents.map(x=>{const gg=o.goal[x.code];return `<div class="nrow"><button data-int="${x.code}" ${x.code===intent?'style="color:var(--ink)"':''}>${esc(x.goal)}</button><div class="bar"><i style="width:${gg.score*10}%"></i></div><span class="v">${o.needs[x.code].score}</span><span class="tag ${tagSit(gg.situation)}" style="text-align:center">${gg.score.toFixed(2)}</span></div>`}).join('')+`<p class="note">Columns: intent · goal bar · need (0–10) · goal score.</p>`;
+  P.querySelectorAll('[data-int]').forEach(b=>b.onclick=()=>{intent=b.dataset.int;lpage=0;start()})}
+ else{const B=o.briefings[intent];P.innerHTML=B?`<div class="callout"><b>Bottom line.</b> ${esc(B.bottom_line)}</div><a class="btn" href="#brief-${num(o.id)}-${intent}">Open the playbook briefing</a>`:
+  `<p>${esc(o.not_recommended[intent]||(o.internal?'Internal UTEP unit: coordinate through UTEP rather than as an external partnership.':g.situation==='Long shot'?'Not a first move for this intent: the current evidence is too thin. Watch for a new budget line, program or open call.':'No playbook yet: playbooks are written for the top five external organizations per intent.'))}</p>`}
+ P.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{sheetTab=b.dataset.go;drawSheet()})}
+function oppBox(o){const op=o.goal[intent].opportunity;const parts=op.split('; ');
+ return `<div class="opp"><b>Open opportunity.</b><ul class="ev" style="margin-top:4px">${parts.map(p=>{const c=D.catalog.find(c=>p.includes(c.program.split(' (')[0]));return `<li>${esc(p)}${c?` · ${esc(c.amount)}${safeUrl(c.url)?` · <a href="${esc(c.url)}" target="_blank" rel="noopener">call</a>`:''}`:''}</li>`}).join('')}</ul><div class="note">A verified open call this organization can join moves it to the top for this intent.</div></div>`}
+/* ---------- BRIEFING ---------- */
+function brief(id){const m=id.match(/^(\d+)-(N\d)$/);const o=m&&D.orgs['ORG-'+m[1].padStart(3,'0')];if(!o||!o.briefings[m[2]]){location.hash='#start';return}
+ if(lastB!==id){lastB=id;secIdx=0}const k=m[2];intent=k;sel=o.id;const B=o.briefings[k],key=o.id+'-'+k,g=o.goal[k];const cur=versions[key]||B.markdown;const S=sections(cur);if(secIdx>=S.length)secIdx=0;const inP=pipe.some(p=>p.key===key);
+ V.innerHTML=`<p><a href="#start">← Back to ${esc(I(k).goal)}</a></p>
+ <section class="card"><div class="head"><div class="note">Playbook briefing · ${esc(I(k).goal)}</div><h2 style="font-size:clamp(22px,2.8vw,32px)">${esc(B.title)}</h2>
+ <div class="tags">${sitTag(g)}<span class="tag t-n">Goal ${g.score.toFixed(2)}${g.rank?' · rank '+g.rank:''}</span>${g.opportunity?'<span class="tag t-opp">Open opportunity</span>':''}${versions[key]?'<span class="tag t-n">Revised version</span>':''}</div>
+ <div class="subnav"><button class="btn ${inP?'g':''}" id="addp" ${inP?'disabled':''}>${inP?'In pipeline':'Add to pipeline'}</button><button class="btn g" id="full">${showAll?'One section at a time':'Show the full memo'}</button><button class="btn g" id="ref">Refine with AI</button>${versions[key]?'<button class="btn g" id="orig">Restore original</button>':''}</div></div>
+ <div class="pad">${showAll?`<article class="memo">${S.map(s=>`<h2 style="margin-top:20px">${esc(s.t)}</h2>${md(s.b)}`).join('')}</article>`:
+ `<div class="bwrap"><div class="secnav" role="tablist" id="secs" aria-label="Sections">${S.map((s,i)=>`<button role="tab" data-k="${i}" aria-selected="${i===secIdx}">${esc(s.t)}</button>`).join('')}</div>
+ <article class="memo" role="tabpanel"><h2>${esc(S[secIdx].t)}</h2>${md(S[secIdx].b)}<div class="secfoot">${secIdx>0?`<button class="btn g s" data-s="${secIdx-1}">← ${esc(S[secIdx-1].t)}</button>`:'<span></span>'}${secIdx<S.length-1?`<button class="btn s" data-s="${secIdx+1}">${esc(S[secIdx+1].t)} →</button>`:''}</div></article></div>`}</div></section>
+ <section class="card" id="chat" style="margin-top:16px" hidden><div class="ch"><b>Refine this briefing</b> · ask questions or rewrite it with your feedback</div><div class="msgs" id="msgs"></div><div class="pad" id="cbox"></div></section>`;
+ onTabs('secs',i=>{secIdx=+i;brief(id)});V.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{secIdx=+b.dataset.s;brief(id);window.scrollTo(0,0)});
+ document.getElementById('full').onclick=()=>{showAll=!showAll;brief(id)};
+ document.getElementById('ref').onclick=()=>{const c=document.getElementById('chat');c.hidden=!c.hidden;if(!c.hidden)c.scrollIntoView({behavior:'smooth'})};
+ document.getElementById('addp').onclick=()=>{pipe.push({key,id:num(o.id)+'-'+k,org:o.name,goal:I(k).goal,line:B.bottom_line,stage:0});save();brief(id)};
+ const ob=document.getElementById('orig');if(ob)ob.onclick=()=>{delete versions[key];brief(id)};
+ chatUI(key,o,k,B,id)}
+function chatUI(key,o,k,B,id){const box=document.getElementById('cbox'),ms=document.getElementById('msgs');chats[key]=chats[key]||[];
+ const draw=()=>{ms.innerHTML=chats[key].length?chats[key].map(m=>`<div class="msg ${m.role==='user'?'u':'a'}">${esc(m.content)}</div>`).join(''):`<p class="note" style="margin:0">Ask for more context, expand one strategy, or adapt it to a different audience. Answers use only the research behind this briefing.</p>`;ms.scrollTop=ms.scrollHeight};draw();
+ if(!AI){box.innerHTML=`<div class="banner">The refine conversation connects to the AAII engine where it is available. Here, read the briefing and follow the sources to go deeper.</div>`;return}
+ box.innerHTML=`<textarea id="ta" placeholder="Example: Expand strategy 2 into a first-meeting agenda"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" id="send">Send</button><button class="btn g" id="rew">Rewrite the briefing with this feedback</button></div><p class="note" id="st" style="margin:6px 0 0"></p>`;
+ const ctx=()=>`You are the AAII partnership engine. AAII is the Institute for Applied AI Innovation at UTEP (applied AI research, workforce development, policy analysis, AI consulting, convening, commercialization; focus areas Health, Education & Workforce, Border Logistics, Defense & Cybersecurity, Economic Development, Energy & Water, Community-Engaged AI; runs AI Connect for older adults). Use ONLY the facts in the research and briefing below; if something is not there, say so. Keep sources as [n] references or URLs. Plain English.\n\nINTENT: ${I(k).goal}\nORGANIZATION: ${o.name}\n\nCURRENT BRIEFING:\n${versions[key]||B.markdown}\n\nRESEARCH (JSON):\n${JSON.stringify({needs:o.needs,open_calls:o.open_calls,recent_events:o.recent_events,decision_makers:o.decision_makers,risks:o.risks})}`;
+ const st=document.getElementById('st');
+ const run=async(rewrite)=>{const ta=document.getElementById('ta'),t=ta.value.trim();if(!t&&!rewrite)return;if(rewrite&&!t&&!chats[key].length){st.textContent='Write the feedback first.';return}
+  if(t){chats[key].push({role:'user',content:t});ta.value=''}draw();const hist=chats[key].map(m=>({role:m.role,content:m.content}));
+  const ask=rewrite?[{role:'user',content:ctx()+'\n\nFEEDBACK FROM THE CONVERSATION:\n'+hist.filter(m=>m.role==='user').map(m=>'- '+m.content).join('\n')+'\n\nRewrite the full briefing in the same Markdown structure (## sections, Strategy options as "Do X because Y — first step — ask", numbered Sources). Return only the Markdown.'}]
+   :[{role:'user',content:ctx()+'\n\nAnswer the user. Be concise and specific.'},{role:'assistant',content:'Understood. What would you like to change or explore?'},...hist];
+  const pend={role:'assistant',content:'Thinking…'};if(!rewrite){chats[key].push(pend);draw()}st.textContent=rewrite?'Rewriting the briefing…':'';
+  try{const r=await AI(ask,{cache:false,modelTier:'default',onText:({text})=>{if(!rewrite){pend.content=text;draw()}}});
+   if(rewrite){versions[key]=r.text;secIdx=0;st.textContent='';brief(id)}else{pend.content=r.text;draw()}}
+  catch(e){if(!rewrite)chats[key].pop();st.textContent=e&&e.code==='rate_limited'?'The engine is busy; try again in a minute.':e&&e.code==='not_granted'?'Permission was not granted.':'The engine could not answer.';draw()}};
+ document.getElementById('send').onclick=()=>run(false);document.getElementById('rew').onclick=()=>run(true)}
+/* ---------- ORGANIZATIONS ---------- */
+function best(o){return D.intents.map(x=>x.code).reduce((a,b)=>o.goal[b].score>o.goal[a].score?b:a)}
+function directory(){const types=[...new Set(D.dir.map(o=>o.t))].sort();const segs=[['all','All',D.dir.length],['ext','External',D.dir.filter(d=>d.sc&&!d.int).length],['int','UTEP units',D.dir.filter(d=>d.int).length],['play','With playbooks',Object.values(D.orgs).filter(o=>Object.keys(o.briefings).length).length]];
+ V.innerHTML=`<div class="ask">Organizations</div><p class="sub">All 300 organizations in the base. Open one to see its scores for every intent, its evidence and its open calls.</p>
+ <section class="card">${tabs('dtabs',segs,dseg)}<div class="tools"><input id="q" type="search" placeholder="Search name, mission or city" value="${esc(dq)}" aria-label="Search"><select id="ft" aria-label="Type"><option value="">All types</option>${types.map(t=>`<option ${t===dt?'selected':''}>${esc(t)}</option>`).join('')}</select></div><div id="dl"></div></section>`;
+ onTabs('dtabs',k=>{dseg=k;dpage=0;directory()});
+ const draw=()=>{const qq=dq.toLowerCase(),P=15;const L=D.dir.filter(d=>{const o=D.orgs[d.id];if(dseg==='ext'&&!(d.sc&&!d.int))return false;if(dseg==='int'&&!d.int)return false;if(dseg==='play'&&!(o&&Object.keys(o.briefings).length))return false;
+   return (!dt||d.t===dt)&&(!qq||(d.n+' '+d.m+' '+d.c).toLowerCase().includes(qq))}).map(d=>({d,o:D.orgs[d.id]})).sort((a,b)=>(b.o?b.o.goal[best(b.o)].score:0)-(a.o?a.o.goal[best(a.o)].score:0));
+  const pages=Math.max(1,Math.ceil(L.length/P));if(dpage>=pages)dpage=0;
+  document.getElementById('dl').innerHTML=`<div class="tw"><table class="t"><thead><tr><th>Organization</th><th>Best intent</th><th>Goal</th></tr></thead><tbody>${L.slice(dpage*P,dpage*P+P).map(({d,o})=>{const b=o&&best(o);return `<tr><td><a href="#org-${num(d.id)}"><b>${esc(d.n)}</b></a><div class="note">${esc(d.t)}${d.c?' · '+esc(d.c):''}</div></td><td>${o?esc(I(b).goal):'<span class="note">'+(d.id==='ORG-002'?'AAII itself':'Not scored')+'</span>'}${d.int&&o?' <span class="tag t-int">UTEP unit</span>':''}</td><td>${o?`<span class="tag ${tagSit(o.goal[b].situation)}">${o.goal[b].score.toFixed(2)}</span>`:''}</td></tr>`}).join('')}</tbody></table></div>`+
+  `<div class="pager"><button class="btn g s" id="pv" ${dpage===0?'disabled':''}>← Previous</button><span class="note">Page ${dpage+1} of ${pages} · ${L.length} organizations</span><button class="btn g s" id="nx" ${dpage>=pages-1?'disabled':''}>Next →</button></div>`;
+  document.getElementById('pv').onclick=()=>{dpage--;draw()};document.getElementById('nx').onclick=()=>{dpage++;draw()}};
+ draw();document.getElementById('q').oninput=e=>{dq=e.target.value;dpage=0;draw()};document.getElementById('ft').onchange=e=>{dt=e.target.value;dpage=0;draw()}}
+function dirOrg(n){const id='ORG-'+n.padStart(3,'0'),d=D.dir.find(x=>x.id===id);if(!d){location.hash='#directory';return}const o=D.orgs[id];
+ if(!o||lastO!==id){orgTab='overview';lastO=id}
+ V.innerHTML=`<p><a href="#directory">← All organizations</a></p><section class="card"><div class="head"><h2 style="font-size:clamp(22px,2.6vw,30px)">${esc(d.n)}</h2><div class="note">${esc(d.id)} · ${esc(d.t)}${d.c?' · '+esc(d.c):''}</div>
+ <div class="tags">${`<a class="tag t-n" href="/explorer#org-${num(id)}" target="_blank" rel="noopener">See in Partner Explorer ↗</a>`}${o?`${o.internal?'<span class="tag t-int">UTEP unit · internal list</span>':'<span class="tag t-ok">Scored · external</span>'}<span class="tag t-n">Give ${o.give} · Get ${o.get} · Match ${o.match}</span>`:`<span class="tag t-n">${id==='ORG-002'?'AAII itself – not scored':'Not scored'}</span>`}</div></div>`+
+ (o?tabs('otabs',[['overview','Overview'],['scores','Scores by intent'],['evidence','Evidence & events'],['calls','Open calls & risks']],orgTab):'')+`<div class="panel" id="op"></div></section>`;
+ const P=document.getElementById('op');if(o)onTabs('otabs',k=>{orgTab=k;dirOrg(n)});
+ if(orgTab==='overview'||!o){P.innerHTML=`<dl><dt>Mission</dt><dd>${esc(d.m||'Not published on an official page')}</dd><dt>Vision</dt><dd>${esc(d.v||'Not published on an official page')}</dd><dt>Description</dt><dd>${esc(d.d)}</dd>${o?`<dt>Who decides</dt><dd>${esc(o.decision_makers)||'<span class="note">Not identified</span>'}</dd><dt>What they want now</dt><dd>${esc((o.profile||{}).want)}</dd>`:''}</dl>${safeUrl(d.s)?`<p class="note">Mission/vision source: <a href="${esc(d.s)}" target="_blank" rel="noopener">${esc(d.s.replace(/^https:\/\//,'').slice(0,70))}</a></p>`:''}`}
+ else if(orgTab==='scores'){P.innerHTML=`<p class="note" style="margin:0 0 6px">Select an intent to see this organization in that ranking.</p>`+D.intents.map(x=>{const g=o.goal[x.code];return `<div class="nrow"><button data-int="${x.code}">${esc(x.goal)}</button><div class="bar"><i style="width:${g.score*10}%"></i></div><span class="v">${o.needs[x.code].score}</span><span class="tag ${tagSit(g.situation)}" style="text-align:center">${g.score.toFixed(2)}</span></div><div class="note" style="padding:2px 0 8px">${g.rank?`Rank ${g.rank} · `:''}${g.opportunity?'Open opportunity · ':''}${o.briefings[x.code]?`<a href="#brief-${num(o.id)}-${x.code}">Playbook</a> · `:''}${esc(first(o.needs[x.code].justification))}</div>`}).join('');
+  P.querySelectorAll('[data-int]').forEach(b=>b.onclick=()=>{intent=b.dataset.int;sel=id;listTab=o.internal?'int':(o.goal[intent].rank<=5?'top':'all');lq=o.internal?'':o.name;lsit='';lopp=false;lpage=0;location.hash='#start'})}
+ else if(orgTab==='evidence'){const ev=[];D.intents.forEach(x=>o.needs[x.code].evidence.forEach(e=>{if(!ev.some(y=>y.fact===e.fact))ev.push(e)}));ev.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  P.innerHTML=`<ul class="ev">${ev.map(e=>`<li>${esc(e.fact)} <span class="note">(${esc(fmtD(e.date))}${safeUrl(e.url)?` · <a href="${esc(e.url)}" target="_blank" rel="noopener">source</a>`:''})</span></li>`).join('')||'<li class="note">No dated evidence recorded.</li>'}</ul>`}
+ else{P.innerHTML=`<h3 style="font-size:16px;margin:0 0 6px">Open calls found for this organization</h3>${o.open_calls.length?`<ul class="ev">${o.open_calls.map(c=>`<li><b>${esc(c.funder)}</b>: ${esc(c.program)} · ${esc(c.amount)} · deadline ${esc(c.deadline)} · ${c.verified_open?'<span class="tag t-ok">verified open</span>':'<span class="tag t-n">not verified open</span>'}${safeUrl(c.url)?` · <a href="${esc(c.url)}" target="_blank" rel="noopener">call</a>`:''}</li>`).join('')}</ul>`:'<p class="note">None found.</p>'}
+  <h3 style="font-size:16px;margin:16px 0 6px">Risks and watch-outs</h3><p>${esc(o.risks)||'<span class="note">None recorded.</span>'}</p>`}}
+/* ---------- PIPELINE ---------- */
 function pipeline(){const ST=['Shortlist','Contacted','Meeting','Partnership'];
- V.innerHTML=`<div class="ask">Pipeline</div><p class="note">Ideas you added from playbooks. Move them as conversations advance. Saved in this browser only.</p><div class="board">${ST.map((s,i)=>`<div class="col"><h3>${s} · ${pipe.filter(p=>p.stage===i).length}</h3>${pipe.map((p,j)=>p.stage!==i?'':`<div class="pc"><b>${esc(p.org)}</b><div class="note">${esc(p.need)}</div><div>${esc(p.idea)}</div><div class="note" style="margin-top:4px">First step: ${esc(p.first)}</div><div class="x">${i>0?`<button data-mv="${j}" data-d="-1">← Back</button>`:''}${i<3?`<button data-mv="${j}" data-d="1">Next →</button>`:''}<button data-rm="${j}">Remove</button></div></div>`).join('')||'<p class="note" style="margin:4px">Empty</p>'}</div>`).join('')}</div>
- ${pipe.length?'':'<p class="note" style="margin-top:12px">Open <a href="#find" style="color:var(--coi)">Find partners</a>, pick an organization and use “Add to pipeline” on a playbook idea.</p>'}`;
+ V.innerHTML=`<div class="ask">Pipeline</div><p class="sub">Playbooks you chose to pursue. Move them as conversations advance. Saved in this browser.</p><div class="board">${ST.map((s,i)=>`<div class="col"><h3>${s} · ${pipe.filter(p=>p.stage===i).length}</h3>${pipe.map((p,j)=>p.stage!==i?'':`<div class="pc"><b>${esc(p.org)}</b><div class="note">${esc(p.goal)}</div><div>${esc(p.line)}</div><div class="x"><a href="#brief-${esc(p.id)}" style="font-size:13px;align-self:center">Briefing</a>${i>0?`<button data-mv="${j}" data-d="-1">← Back</button>`:''}${i<3?`<button data-mv="${j}" data-d="1">Next →</button>`:''}<button data-rm="${j}">Remove</button></div></div>`).join('')||'<p class="note" style="margin:4px">Empty</p>'}</div>`).join('')}</div>`;
  V.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{pipe[+b.dataset.mv].stage+=+b.dataset.d;save();pipeline()});
  V.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{pipe.splice(+b.dataset.rm,1);save();pipeline()})}
-function how(){V.innerHTML=`<div class="ask">How the model works</div><div class="g3">
- <div class="card pad"><h3 style="font-size:18px;margin-bottom:6px">1. Mirror</h3><p>AAII and every organization answer the same 14 questions: who they are (mission, vision), where they are now, what they want, what they can give, what AAII can give them.</p></div>
- <div class="card pad"><h3 style="font-size:18px;margin-bottom:6px">2. Score: who and why</h3><p>Seven needs scored 0–10 with a sourced fact each. Give = average of the seven. Get = average of the three AAII offers that best fit what they want now. Match = √(Give × Get). For one goal: √(N × Get).</p></div>
- <div class="card pad"><h3 style="font-size:18px;margin-bottom:6px">3. Playbook: how</h3><p>For the chosen organization and goal, up to three ideas: “Do X because Y”, with first step and what to watch. It uses the score as context but is not part of it, and prepares long shots too.</p></div></div>
- <div class="card pad" style="margin-top:14px"><p><b>Situation labels:</b> Strong position ≥ 8 · Workable 6.5–7.99 · Long shot &lt; 6.5.</p><p><b>Automation:</b> Watch → Profile → Score → Playbook → Decide → Learn. Gen AI drafts each step; AAII decides.</p><p class="note">Scores show capacity and stated interest from public evidence, not willingness.</p></div>`}
-fetch('data.json').then(r=>r.json()).then(j=>{D=j;route();addEventListener('hashchange',route)}).catch(()=>{V.innerHTML='<p>Data could not be loaded.</p>'});
+/* ---------- HOW IT WORKS ---------- */
+function how(){const T=[['idea','The idea'],['needs','The 8 needs'],['score','How scores work'],['rank','Rankings & rules'],['data','Data behind it']];
+ V.innerHTML=`<div class="ask">How it works</div><p class="sub">Pick a topic.</p><section class="card">${tabs('htabs',T,howTab)}<div class="panel" id="hp"></div></section>`;
+ onTabs('htabs',k=>{howTab=k;how()});const P=document.getElementById('hp');const n=Object.keys(D.orgs).length,ne=Object.values(D.orgs).filter(o=>!o.internal).length;
+ if(howTab==='idea')P.innerHTML=`<div class="g3"><div><h3 style="font-size:18px;margin-bottom:6px">1. Intent first</h3><p>You say what partnership you want: funding, a priority problem, data, talent, reach, a joint grant, research or community access. Everything after is relative to that intent.</p></div>
+  <div><h3 style="font-size:18px;margin-bottom:6px">2. Who and why</h3><p>Each organization is scored on eight needs from current, sourced evidence, and on how well AAII's eleven offers match what it wants now.</p></div>
+  <div><h3 style="font-size:18px;margin-bottom:6px">3. How</h3><p>For the top partners there is a playbook briefing: bottom line, why them, what is happening now, open calls, three strategies, risks and sources.</p></div></div>`;
+ else if(howTab==='needs')P.innerHTML=`<p class="note" style="margin:0 0 10px">Each need is scored 0–10: 0–2 no sign · 3–4 weak or old · 5–6 clear but limited · 7–8 strong and current · 9–10 strong with a verified opening. History alone cannot score above 4.</p><dl>${D.intents.map(x=>`<dt>${esc(x.need)}</dt><dd>${esc(x.rubric)}</dd>`).join('')}</dl>`;
+ else if(howTab==='score')P.innerHTML=`<p><b>Need</b>: what the organization can give for this intent (0–10).</p><p><b>Get</b>: how much it wants what AAII offers now. Each of the 11 offers is scored 0–10 (0 no sign · 3 plausible · 6 fits a stated goal · 10 answers a current published priority); Get is the average of the top three.</p>
+  <div class="formula">Goal score = √(Need × Get)</div><p>The square root keeps both sides honest: a strong need with no interest, or interest with nothing to give, stays low.</p>
+  <p><b>Situation.</b> <span class="tag t-ok">Strong ≥ 8</span> <span class="tag t-mid">Workable 7–7.99</span> <span class="tag t-far">Long shot &lt; 7</span></p><p class="note">Overall match = √(average need × Get) is shown as secondary: it means little without an intent.</p>`;
+ else if(howTab==='rank')P.innerHTML=`<p><b>Open opportunity first.</b> If a verified open call (rolling or closing by mid-2027) fits the intent, the organization is eligible, and its need score for that intent is at least 6, it moves to the top for that intent. A concrete call is the best way to start a new partnership.</p>
+  <p><b>External and internal lists.</b> ${ne} external organizations are ranked. UTEP units (${n-ne}) are scored with the same model and shown in their own list. AAII itself is not scored.</p><p><b>Playbooks.</b> Written for the top five external organizations per intent; the others show why they are not a first move and what would change that.</p><p class="note">Scores show capacity and stated interest from public evidence, not willingness. AAII decides.</p>`;
+ else P.innerHTML=`<p>The scores sit on the AAII Partner Explorer base: 300 organizations with missions and visions from official websites, dated sources, developments, relationships and opportunities.</p><p>Every score keeps its reasons and source links, so any number on this site can be traced back to a page.</p><p class="note">Engine: Watch → Profile → Score → Playbook → Decide → Learn.</p>`}
+(async()=>{try{const r=await fetch('data.json');D=await r.json()}catch(e){V.innerHTML='<p>Data could not be loaded.</p>';return}
+ route();addEventListener('hashchange',route);
+ try{if(window.claude&&window.claude.use){const s=await window.claude.use('sample');if(s){AI=s;if((location.hash||'').startsWith('#brief-'))route()}}}catch(e){AI=null}})();
 }
 </script></body></html>
